@@ -83,10 +83,12 @@ REPOS=(
 # Used by --check to report the state of the current machine.
 REQUIRED_COMMANDS=(
     git make gcc cc pkg-config wayland-scanner python3
+    # jtimv
+    ffmpeg ffprobe
 )
 
 REQUIRED_MODULES=(
-    # wayland / cairo UI stack shared by most repos
+    # wayland / cairo UI stack shared by most repos, including jtimv
     wayland-client wayland-cursor wayland-server wayland-protocols
     cairo pangocairo pango xkbcommon glib-2.0 gio-2.0 gdk-pixbuf-2.0
     # JTLab
@@ -128,6 +130,8 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             libdisplay-info libliftoff harfbuzz gtk3 gtk-layer-shell polkit
             # jtfiles (libudisks2 headers, library and daemon)
             udisks2
+            # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
+            ffmpeg
         )
         ;;
     *debian*|*ubuntu*|*mint*|*pop*)
@@ -143,6 +147,8 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             libgtk-layer-shell-dev libpolkit-agent-1-dev libpolkit-gobject-1-dev
             # jtfiles (libudisks2 headers, library and daemon)
             libudisks2-dev udisks2
+            # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
+            ffmpeg
         )
         ;;
     *fedora*|*rhel*|*centos*|*rocky*|*alma*)
@@ -158,6 +164,8 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             gtk-layer-shell-devel polkit-devel
             # jtfiles (libudisks2 headers, library and daemon)
             udisks2-devel udisks2
+            # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
+            ffmpeg
         )
         ;;
     *)

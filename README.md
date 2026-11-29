@@ -22,6 +22,10 @@ one elevated pass .
 Options: `--base-dir DIR` (default: `$HOME/jtupdate/repos`), `-h`/`--help`.
 Environment: `JTUPDATE_BASE_DIR`, `JOBS` (default: `2`).
 
+The dependency list includes `ffmpeg` and `ffprobe`, which jtimv invokes
+directly for image decoding. jtimv uses the existing Wayland, Cairo, Pango,
+and xkbcommon modules; it does not need GTK or GdkPixbuf.
+
 ## jtgreeter / login manager
 
 ### OpenRC (requires elogind installed and running at startup)
