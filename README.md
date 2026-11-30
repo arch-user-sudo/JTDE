@@ -42,7 +42,7 @@ sudo rc-update add jtgreeter default
 ** project dir in ~/jtupdate/repos/jtgreeter
 ```
 
-`make install greeter` comments out the active `tty1` getty/agetty entries in
+`make install greeter --greeter` comments out the active `tty1` getty/agetty entries in
 `/etc/inittab` (backed up to `/etc/inittab.bak.jtgreeter`) and reloads init
 right away. **Do not reboot or log out before disabling your old login manager
 and enabling `jtgreeter`**, or you may be left without a login prompt on
