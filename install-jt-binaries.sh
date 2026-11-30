@@ -78,11 +78,14 @@ REPOS=(
     "jtsettings|jtsettings|https://github.com/arch-user-sudo/jtsettings.git"
     "jtwpi|jtwpi|https://github.com/arch-user-sudo/jtwpi.git"
     "jtpolkit|jtpolkit|https://github.com/arch-user-sudo/jtpolkit.git"
+    "jtfiles|jtfiles|https://github.com/arch-user-sudo/jtfiles.git"
+    "jtimv|jtimv|https://github.com/arch-user-sudo/jtimv.git"
+    "jtportal|jtportal|https://github.com/arch-user-sudo/jtportal.git"
 )
 
 # Used by --check to report the state of the current machine.
 REQUIRED_COMMANDS=(
-    git make gcc cc pkg-config wayland-scanner python3
+    git make gcc cc pkg-config wayland-scanner python3 runuser
     # jtimv
     ffmpeg ffprobe
 )
@@ -90,21 +93,25 @@ REQUIRED_COMMANDS=(
 REQUIRED_MODULES=(
     # wayland / cairo UI stack shared by most repos, including jtimv
     wayland-client wayland-cursor wayland-server wayland-protocols
-    cairo pangocairo pango xkbcommon glib-2.0 gio-2.0 gdk-pixbuf-2.0
+    cairo pangocairo pango xkbcommon glib-2.0 gio-2.0 gio-unix-2.0 gdk-pixbuf-2.0
     # JTLab
     librsvg-2.0 libpipewire-0.3 libsoup-3.0
     # jtspeedtest
     libcurl
     # jtnetworks
-    libnm
+    libnm fontconfig
     # jtlabwc
     libinput pixman-1 libdrm egl gbm glesv2 lcms2 libudev libseat
     libdisplay-info libliftoff harfbuzz
+    xcb xcb-dri3 xcb-present xcb-render xcb-renderutil xcb-shm xcb-xfixes
+    vulkan
+    # jtwpi, jtfiles, jtportal
+    poppler-glib
     # jtwpi
     gtk+-3.0 gtk-layer-shell-0
     # jtpolkit
     polkit-agent-1 polkit-gobject-1
-    # jtfiles
+    # jtfiles, jtportal
     udisks2
 )
 
@@ -128,7 +135,10 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             librsvg pipewire libsoup3 curl networkmanager
             libinput pixman libdrm mesa lcms2 systemd-libs seatd
             libdisplay-info libliftoff harfbuzz gtk3 gtk-layer-shell polkit
-            # jtfiles (libudisks2 headers, library and daemon)
+            fontconfig poppler-glib
+            # jtlabwc (XCB extensions and Vulkan headers + loader)
+            libxcb xcb-util-renderutil vulkan-headers vulkan-icd-loader
+            # jtfiles, jtportal (libudisks2 headers, library and daemon)
             udisks2
             # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
             ffmpeg
@@ -145,7 +155,12 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             libgbm-dev libgles2-mesa-dev liblcms2-dev libudev-dev libseat-dev
             libdisplay-info-dev libliftoff-dev libharfbuzz-dev libgtk-3-dev
             libgtk-layer-shell-dev libpolkit-agent-1-dev libpolkit-gobject-1-dev
-            # jtfiles (libudisks2 headers, library and daemon)
+            libfontconfig1-dev libpoppler-glib-dev
+            # jtlabwc (XCB extensions and Vulkan headers + loader)
+            libxcb1-dev libxcb-dri3-dev libxcb-present-dev libxcb-render0-dev
+            libxcb-render-util0-dev libxcb-shm0-dev libxcb-xfixes0-dev
+            libvulkan-dev
+            # jtfiles, jtportal (libudisks2 headers, library and daemon)
             libudisks2-dev udisks2
             # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
             ffmpeg
@@ -162,7 +177,10 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             mesa-libGLES-devel lcms2-devel systemd-devel libseat-devel
             libdisplay-info-devel libliftoff-devel harfbuzz-devel gtk3-devel
             gtk-layer-shell-devel polkit-devel
-            # jtfiles (libudisks2 headers, library and daemon)
+            fontconfig-devel poppler-glib-devel
+            # jtlabwc (XCB extensions and Vulkan headers + loader)
+            libxcb-devel xcb-util-renderutil-devel vulkan-devel
+            # jtfiles, jtportal (libudisks2 headers, library and daemon)
             udisks2-devel udisks2
             # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
             ffmpeg
