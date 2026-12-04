@@ -54,3 +54,68 @@ and enabling `jtgreeter`**, or you may be left without a login prompt on
 **Do not enable the systemd service.** systemd support is still experimental
 and may cause issues on your system. Leave your current display manager in
 place.
+
+# Fun Facts:
+
+##LOC:
+
+jtlabwc
+-----------------------
+jtlabwc.c = 20992
+jtlabwctl.c = 153
+wlroots.c = 86136
+
+jtlfiles
+-----------------------
+jtfiles.c = 10965
+jtfilesctl.c 133
+
+jtwpi
+-----------------------
+jtwpi.c = 6697
+jtwpictl.c = 117
+
+jtupdate
+-----------------------
+jtupdate.c = 4998
+jtupdatectl.c = 137 
+
+jtnetworks
+-----------------------
+jtnetworks.c = 7671
+jtnetworksctl.c = 133
+
+jtimv 
+-----------------------
+jtimv.c = 3637
+
+JTLab
+-----------------------
+jtlab.c = 16270
+jtlabctl.c = 70
+
+jtspeedtest
+-----------------------
+jtspeedtest.c = 2827
+jtspeedtestctl.c = 133
+
+jtportal
+-----------------------
+jtportal.c = 12835
+jtportalctl.c = 155
+
+jtgreeter
+-----------------------
+jtgreeter.c = 838
+jtgreeterctl.c = 112
+lock.c = 447
+ui.c = 70
+ui.h = 448
+wlroots.c = 43435
+
+jtpolkit
+-----------------------
+jtpolkit.c = 2643
+jtpolkitctl.c = 148 
+
+TOTAL: 222 200 Lines of Code : )
