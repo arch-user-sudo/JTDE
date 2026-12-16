@@ -81,11 +81,14 @@ REPOS=(
     "jtfiles|jtfiles|https://github.com/arch-user-sudo/jtfiles.git"
     "jtimv|jtimv|https://github.com/arch-user-sudo/jtimv.git"
     "jtportal|jtportal|https://github.com/arch-user-sudo/jtportal.git"
+    "jterm|jterm|https://github.com/arch-user-sudo/jterm.git"
 )
 
 # Used by --check to report the state of the current machine.
 REQUIRED_COMMANDS=(
-    git make gcc cc pkg-config wayland-scanner python3 runuser
+    git make gcc cc pkg-config wayland-scanner runuser
+    # jterm (terminfo/srgb generation)
+    python3
     # jtimv
     ffmpeg ffprobe
 )
@@ -100,19 +103,27 @@ REQUIRED_MODULES=(
     libcurl
     # jtnetworks
     libnm fontconfig
-    # jtlabwc
+    # jtlabwc (XWayland is enabled in its config.mk)
     libinput pixman-1 libdrm egl gbm glesv2 lcms2 libudev libseat
     libdisplay-info libliftoff harfbuzz
     xcb xcb-dri3 xcb-present xcb-render xcb-renderutil xcb-shm xcb-xfixes
-    vulkan
+    xcb-xinput xcb-composite xcb-ewmh xcb-icccm xcb-res xcb-shape
     # jtwpi, jtfiles, jtportal
     poppler-glib
-    # jtwpi
-    gtk+-3.0 gtk-layer-shell-0
+    # jterm
+    freetype2
     # jtpolkit
     polkit-agent-1 polkit-gobject-1
     # jtfiles, jtportal
     udisks2
+)
+
+# Only needed when the optional feature is enabled.
+OPTIONAL_MODULES=(
+    # jtlabwc Vulkan renderer (config.mk)
+    vulkan
+    # jterm grapheme clustering (enabled automatically when present)
+    libutf8proc
 )
 
 # Distro detection.  Package families are Arch, Debian, and Fedora; anything
@@ -134,10 +145,11 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             wayland wayland-protocols cairo pango glib2 gdk-pixbuf2
             librsvg pipewire libsoup3 curl networkmanager
             libinput pixman libdrm mesa lcms2 systemd-libs seatd
-            libdisplay-info libliftoff harfbuzz gtk3 gtk-layer-shell polkit
+            libdisplay-info libliftoff harfbuzz polkit
             fontconfig poppler-glib
-            # jtlabwc (XCB extensions and Vulkan headers + loader)
-            libxcb xcb-util-renderutil vulkan-headers vulkan-icd-loader
+            # jtlabwc (XCB extensions, plus Vulkan headers + loader for the
+            # optional Vulkan renderer)
+            libxcb xcb-util-renderutil xcb-util-wm vulkan-headers vulkan-icd-loader
             # jtfiles, jtportal (libudisks2 headers, library and daemon)
             udisks2
             # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
@@ -153,12 +165,15 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             libpipewire-0.3-dev libsoup-3.0-dev libcurl4-openssl-dev
             libnm-dev libinput-dev libpixman-1-dev libdrm-dev libegl-dev
             libgbm-dev libgles2-mesa-dev liblcms2-dev libudev-dev libseat-dev
-            libdisplay-info-dev libliftoff-dev libharfbuzz-dev libgtk-3-dev
-            libgtk-layer-shell-dev libpolkit-agent-1-dev libpolkit-gobject-1-dev
+            libdisplay-info-dev libliftoff-dev libharfbuzz-dev
+            libpolkit-agent-1-dev libpolkit-gobject-1-dev
             libfontconfig1-dev libpoppler-glib-dev
-            # jtlabwc (XCB extensions and Vulkan headers + loader)
+            # jtlabwc (XCB extensions, plus Vulkan headers for the optional
+            # Vulkan renderer)
             libxcb1-dev libxcb-dri3-dev libxcb-present-dev libxcb-render0-dev
             libxcb-render-util0-dev libxcb-shm0-dev libxcb-xfixes0-dev
+            libxcb-xinput-dev libxcb-composite0-dev libxcb-icccm4-dev
+            libxcb-ewmh-dev libxcb-res0-dev libxcb-shape0-dev
             libvulkan-dev
             # jtfiles, jtportal (libudisks2 headers, library and daemon)
             libudisks2-dev udisks2
@@ -175,11 +190,11 @@ case " $DISTRO_ID $DISTRO_LIKE " in
             libsoup3-devel libcurl-devel NetworkManager-devel libinput-devel
             pixman-devel libdrm-devel mesa-libEGL-devel mesa-libgbm-devel
             mesa-libGLES-devel lcms2-devel systemd-devel libseat-devel
-            libdisplay-info-devel libliftoff-devel harfbuzz-devel gtk3-devel
-            gtk-layer-shell-devel polkit-devel
+            libdisplay-info-devel libliftoff-devel harfbuzz-devel polkit-devel
             fontconfig-devel poppler-glib-devel
-            # jtlabwc (XCB extensions and Vulkan headers + loader)
-            libxcb-devel xcb-util-renderutil-devel vulkan-devel
+            # jtlabwc (libxcb-devel ships every XCB extension; Vulkan headers
+            # for the optional Vulkan renderer)
+            libxcb-devel xcb-util-renderutil-devel xcb-util-wm-devel vulkan-devel
             # jtfiles, jtportal (libudisks2 headers, library and daemon)
             udisks2-devel udisks2
             # jtimv (invokes ffmpeg/ffprobe directly for image decoding)
@@ -222,6 +237,13 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
                 printf '  [ok]      %s\n' "$m"
             else
                 printf '  [MISSING] %s\n' "$m"
+            fi
+        done
+        for m in "${OPTIONAL_MODULES[@]}"; do
+            if pkg-config --exists "$m" 2>/dev/null; then
+                printf '  [ok]      %s (optional)\n' "$m"
+            else
+                printf '  [skipped] %s (optional)\n' "$m"
             fi
         done
     else

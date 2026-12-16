@@ -95,9 +95,13 @@ read at startup, and appearance options come from
 scaling and colour management. Licensed GPL-2.0.
 
 - **Binaries:** `jtlabwc`, `jtlabwcctl`
-- **Key dependencies:** wayland-server/client, xkbcommon, libinput, pixman,
-  libdrm, EGL/GBM/GLESv2, libudev, libseat, libdisplay-info, libliftoff,
-  cairo, pango, harfbuzz, glib (+ optional XCB stack and Vulkan)
+- **Dependencies:** wayland-server, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon, libinput, pixman-1, libdrm, egl, gbm, glesv2,
+  libudev, libseat, libdisplay-info, libliftoff, cairo, pangocairo, pango,
+  harfbuzz, glib-2.0; optional XCB stack (xcb, xcb-dri3, xcb-present,
+  xcb-render, xcb-renderutil, xcb-shm, xcb-xfixes, plus the xcb-xinput/
+  composite/ewmh/icccm/res/shape modules for XWayland and the X11 backend)
+  and vulkan
 
 #### `JTLab` - the status bar and control centre
 A bottom-docked status bar for wlroots compositors using
@@ -115,9 +119,11 @@ lock, calculator, terminal), and a night-light filter applied through
 `wlr-gamma-control`.
 
 - **Binaries:** `jtlab`, `jtlabctl` (`jtlabctl menu`, `jtlabctl quit`, ...)
-- **Key dependencies:** wayland-client/cursor/protocols, wlroots protocols,
-  cairo, pangocairo, gdk-pixbuf, glib/gio, libpipewire-0.3, libsoup-3.0,
-  xkbcommon
+- **Dependencies:** wayland-client, wayland-cursor, wayland-protocols,
+  wayland-scanner, cairo, pangocairo, glib-2.0, gio-2.0, gdk-pixbuf-2.0,
+  libpipewire-0.3, libsoup-3.0, xkbcommon
+- **Runtime:** a wlroots-based compositor; foot/footclient as the default
+  terminal (configurable); NetworkManager/BlueZ for the radio toggles
 
 #### `jtgreeter` - login screen and lockscreen
 A Wayland greeter that also works as a lockscreen (`--lock`). It discovers
@@ -132,6 +138,11 @@ Wayland sessions in `/usr/local/share/wayland-sessions` and
 one-off `jtgreeter rainbow` / `--rainbow` enables the cycle for that launch.
 
 - **Binaries:** `jtgreeter`, `jtgreeterctl`
+- **Dependencies:** wayland-server, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon, libinput, pixman-1, libdrm, egl, gbm, glesv2,
+  libudev, libseat, libdisplay-info, libliftoff, cairo, pangocairo, pango,
+  harfbuzz, glib-2.0, PAM (pam)
+- **Runtime:** elogind or systemd-logind for session management
 - **See:** [jtgreeter / login manager](#jtgreeter--login-manager) below for the
   boot-enabling steps and warnings
 
@@ -156,8 +167,11 @@ It also owns `/etc/jt/rainbow.conf`. Most controls are a live GUI preview of
 what the real desktops would configure.
 
 - **Binaries:** `jtsettings`, `jtsettingsctl`, `jtstartup`
-- **Key dependencies:** cairo, pangocairo, wayland-client, xkbcommon, gio,
-  gdk-pixbuf, libsoup-3.0
+- **Dependencies:** cairo, pangocairo, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon, gio-2.0, gio-unix-2.0, gdk-pixbuf-2.0,
+  libsoup-3.0
+- **Runtime:** a desktop portal backend (e.g. jtportal) for the profile-photo
+  chooser
 
 ### Everyday apps
 
@@ -170,8 +184,12 @@ terminfo entry, desktop entry, icons and man page. Font and size come from
 include IME support and grapheme clustering.
 
 - **Binaries:** `jterm`, `jtermctl`
-- **Key dependencies:** pixman, wayland-client/cursor, xkbcommon, fontconfig,
-  cairo, harfbuzz, freetype2, libutf8proc
+- **Dependencies:** pixman-1, wayland-client, wayland-cursor,
+  wayland-protocols, wayland-scanner, xkbcommon, fontconfig, cairo, harfbuzz,
+  freetype2, libutf8proc (optional, enables grapheme clustering; epoll-shim on
+  BSD), python3 (terminfo/srgb generation)
+- **Runtime:** the `jterm` terminfo entry (installed by `make install`) and
+  fontconfig fonts
 
 #### `jtfiles` - the file manager
 A small, zen-styled file manager: Wayland + xdg-shell + Cairo + Pango, no X11,
@@ -183,8 +201,10 @@ window, trash and rename, a location field, back/forward history, icon and list
 views, hidden-file toggle, smooth scrolling and full keyboard navigation.
 
 - **Binaries:** `jtfiles`, `jtfilesctl`
-- **Key dependencies:** cairo, pangocairo, wayland-client, xkbcommon,
-  udisks2, gio-unix, poppler-glib
+- **Dependencies:** cairo, pangocairo, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon, udisks2, gio-unix-2.0, poppler-glib
+- **Runtime:** the udisks2 daemon and a Polkit agent (`jtpolkit`) for mounting
+  drives; ffmpeg for image/video thumbnails
 
 #### `jtimv` - the image viewer
 A Wayland image viewer in the JT Files style (same palette, accent
@@ -203,6 +223,9 @@ offers **Set as wallpaper** - it keeps a private copy under
 `$XDG_STATE_HOME/jt/jtimv.conf`.
 
 - **Binaries:** `jtimv` (installs `jtimv.desktop` + hicolor icons)
+- **Dependencies:** cairo, pangocairo, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon
+- **Runtime:** ffmpeg/ffprobe for non-PNG formats
 
 #### `jtwpi` - the desktop icon layer
 A desktop icon layer for wlroots compositors: a `wlr-layer-shell` surface that
@@ -216,6 +239,9 @@ include an accent override, `rainbow`, `--desktop DIR` and `--hidden`; it reads
 controls it live (`accent`, `rainbow`, `fonts`, `quit`).
 
 - **Binaries:** `jtwpi`, `jtwpictl`
+- **Dependencies:** wayland-client, wayland-protocols, wayland-scanner,
+  cairo, pango, pangocairo, xkbcommon, gio-unix-2.0, poppler-glib
+- **Runtime:** ffmpeg for image/video thumbnails
 
 ### Hardware & network panels
 
@@ -234,8 +260,10 @@ and BlueZ; **no CLI helper** (`bluetoothctl`, `rfkill`, ...) is ever spawned.
 switch tabs, change the accent/rainbow or quit a running window.
 
 - **Binaries:** `jtnetworks`, `jtnetworksctl`
-- **Key dependencies:** wayland-client/protocols, xkbcommon, cairo, pangocairo,
-  libnm, glib/gio (GDBus)
+- **Dependencies:** wayland-client, wayland-protocols, wayland-scanner,
+  xkbcommon, cairo, pangocairo, fontconfig, libnm, gio-2.0 (GDBus)
+- **Runtime:** NetworkManager for Wi-Fi and BlueZ for Bluetooth (both
+  optional; the panel shows an off/empty state without them)
 
 #### `jtspeedtest` - the network speed test
 A small, zen-styled speed test client. It measures latency and jitter with six
@@ -248,8 +276,10 @@ endpoints and payload sizes are `#define`s at the top of `jtspeedtest.c` if you
 want to point it at your own LibreSpeed-style server.
 
 - **Binaries:** `jtspeedtest`, `jtspeedtestctl`
-- **Key dependencies:** wayland-client/protocols/scanner, xkbcommon, cairo,
-  pangocairo, libcurl
+- **Dependencies:** wayland-client, wayland-protocols, wayland-scanner,
+  xkbcommon, cairo, pangocairo, libcurl
+- **Runtime:** network access to Cloudflare's speed endpoints (or your own
+  LibreSpeed-style server)
 
 ### System services & integration
 
@@ -262,8 +292,10 @@ privilege prompts from jtfiles (mounting a drive) or jtupdate (installing)
 appear graphically.
 
 - **Binaries:** `jtpolkit`, `jtpolkitctl` (`accent`, `rainbow`, `fonts`, `quit`)
-- **Key dependencies:** wayland-client, xkbcommon, cairo, pangocairo,
-  polkit-agent-1, polkit-gobject-1, glib/gio
+- **Dependencies:** wayland-client, wayland-protocols, wayland-scanner,
+  xkbcommon, cairo, pangocairo, polkit-agent-1, polkit-gobject-1, glib-2.0,
+  gio-2.0
+- **Runtime:** polkitd
 
 #### `jtportal` - the XDG desktop portal backend
 Implements `org.freedesktop.impl.portal.desktop.jt`, the backend behind
@@ -291,6 +323,10 @@ with `src/jt-portals.conf.example` as
 `fonts`, `quit`).
 
 - **Binaries:** `jtportal`, `jtportalctl`
+- **Dependencies:** cairo, pangocairo, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon, udisks2, gio-unix-2.0, poppler-glib
+- **Runtime:** xdg-desktop-portal; grim, scrot or ImageMagick for screenshots;
+  lp for printing
 
 ### Maintenance
 
@@ -309,6 +345,11 @@ accent changes over the control socket.
 
 - **Binaries:** `jtupdate`, `jtupdatectl` (`accent`, `rainbow`, `fonts`,
   `update`, `stop`, `quit`)
+- **Dependencies:** cairo, pangocairo, wayland-client, wayland-protocols,
+  wayland-scanner, xkbcommon
+- **Runtime:** git, make, a C compiler and the dependencies of every repository
+  it builds; `pkexec` plus a Polkit agent (or a cached doas/sudo timestamp) for
+  installing
 - **Controls:** Space/Enter check for updates or stop, Esc/q quit, drag the
   header, scroll the repository list; the window resizes down to 760x620
 
@@ -338,9 +379,8 @@ Environment: `JTUPDATE_BASE_DIR`, `JOBS` (default: `2`).
   Ubuntu, Mint, Pop!_OS) and Fedora (Fedora, RHEL, CentOS, Rocky, Alma). On
   other distros the dependencies are left alone and the build reports what is
   missing.
-- It covers 11 repositories. `jtgreeter` is deliberately skipped (it is a
-  login manager), and `jterm` is not in the helper's list - build those two by
-  hand if you want them.
+- It covers 12 repositories. `jtgreeter` is deliberately skipped (it is a
+  login manager) - build and install it by hand if you want it.
 - The dependency list includes `ffmpeg` and `ffprobe`, which jtimv invokes
   directly for image decoding. jtimv uses the existing Wayland, Cairo, Pango
   and xkbcommon modules; it does not need GTK or GdkPixbuf.
