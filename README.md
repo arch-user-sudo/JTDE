@@ -363,21 +363,21 @@ sudo make install     # PREFIX=/usr and DESTDIR are honoured
 
 ### Repository map
 
-| Repository (GitHub) | Checkout directory | Category |
+| Project | GitHub repository | Category |
 | --- | --- | --- |
-| `jtlabwc` | `~/jtupdate/repos/jtlabwc` | Desktop shell |
-| `JTLab` | `~/jtupdate/repos/JTLab` | Desktop shell |
-| `jtgreeter` | `~/jtupdate/repos/jtgreeter` | Desktop shell |
-| `jtsettings` | `~/jtupdate/repos/jtsettings` | Desktop shell |
-| `jterm` | `~/jtupdate/repos/jterm` | Everyday apps |
-| `jtfiles` | `~/jtupdate/repos/jtfiles` | Everyday apps |
-| `jtimv` | `~/jtupdate/repos/jtimv` | Everyday apps |
-| `jtwpi` | `~/jtupdate/repos/jtwpi` | Everyday apps |
-| `jtnetworks` | `~/jtupdate/repos/jtnetworks` | Hardware & network |
-| `jtspeedtest` | `~/jtupdate/repos/jtspeedtest` | Hardware & network |
-| `jtpolkit` | `~/jtupdate/repos/jtpolkit` | System services |
-| `jtportal` | `~/jtupdate/repos/jtportal` | System services |
-| `jtupdater` | `~/jtupdate/repos/jtupdater` | Maintenance |
+| `jtlabwc` | https://github.com/arch-user-sudo/jtlabwc | Desktop shell |
+| `JTLab` | https://github.com/arch-user-sudo/JTLab | Desktop shell |
+| `jtgreeter` | https://github.com/arch-user-sudo/jtgreeter | Desktop shell |
+| `jtsettings` | https://github.com/arch-user-sudo/jtsettings | Desktop shell |
+| `jterm` | https://github.com/arch-user-sudo/jterm | Everyday apps |
+| `jtfiles` | https://github.com/arch-user-sudo/jtfiles | Everyday apps |
+| `jtimv` | https://github.com/arch-user-sudo/jtimv | Everyday apps |
+| `jtwpi` | https://github.com/arch-user-sudo/jtwpi | Everyday apps |
+| `jtnetworks` | https://github.com/arch-user-sudo/jtnetworks | Hardware & network |
+| `jtspeedtest` | https://github.com/arch-user-sudo/jtspeedtest | Hardware & network |
+| `jtpolkit` | https://github.com/arch-user-sudo/jtpolkit | System services |
+| `jtportal` | https://github.com/arch-user-sudo/jtportal | System services |
+| `jtupdater` | https://github.com/arch-user-sudo/jtupdater | Maintenance |
 
 ### Where things live
 
